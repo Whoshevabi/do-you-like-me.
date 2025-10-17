@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Do You Like Me?</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #ffe6f2;
+      color: #ff4d6d;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: #ff3366;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+      box-shadow: 0 0 10px rgba(255, 77, 109, 0.4);
+    }
+
+    #yes:hover {
+      transform: scale(1.1);
+      background-color: #ff668a;
+    }
+
+    #no {
+      background-color: white;
+      color: #ff4d6d;
+      border: 2px solid #ff4d6d;
+      position: relative;
+    }
+
+    #sticker {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      transition: transform 0.5s ease;
+      z-index: 10;
+    }
+
+    #sticker img {
+      width: 200px;
+      height: 200px;
+    }
+
+    .show {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Mobile Optimization */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.6rem;
+      }
+
+      button {
+        padding: 10px 22px;
+        font-size: 1rem;
+      }
+
+      #sticker img {
+        width: 150px;
+        height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Do you like me? 🥺</h1>
+  <div class="buttons">
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 😳</button>
+  </div>
+
+  <div id="sticker">
+    <img src="https://pngimg.com/uploads/heart/heart_PNG51337.png" alt="heart" />
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const sticker = document.getElementById("sticker");
+
+    // Move "No" button when hovered or tapped
+    function moveButton() {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 100);
+      noBtn.style.position = "absolute";
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    }
+
+    noBtn.addEventListener("mouseover", moveButton);
+    noBtn.addEventListener("touchstart", moveButton);
+
+    // When "Yes" is clicked
+    yesBtn.addEventListener("click", () => {
+      sticker.classList.add("show");
+      yesBtn.style.display = "none";
+      noBtn.style.display = "none";
+      document.querySelector("h1").textContent = "Yay! I like you too 💞";
+    });
+  </script>
+</body>
+</html>
